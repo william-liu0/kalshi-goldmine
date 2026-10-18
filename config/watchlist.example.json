@@ -1,0 +1,65 @@
+{
+  "model": "grok-4.20-non-reasoning",
+  "max_turns": 2,
+  "window_minutes": 30,
+  "interval_seconds": 900,
+  "hourly_budget_usd": 3,
+  "kalshi_base_url": "https://external-api.kalshi.com/trade-api/v2",
+  "fee_multiplier": 1,
+  "topics": [
+    {
+      "id": "trump-say-weekly",
+      "series_ticker": "KXTRUMPSAY",
+      "query": "Has Donald Trump publicly said the market's target word (see 'yes:' subtitle) in a speech, interview, press gaggle, or Truth Social / X post in the window? Quote the exact sentence and give the post or clip URL.",
+      "handles": ["Acyn", "atrupar", "PressSec", "WhiteHouse", "TrumpDailyPosts", "KFaulders", "jdawsey1"],
+      "web_domains": ["truthsocial.com", "rollcall.com", "c-span.org"],
+      "interval_seconds": 600,
+      "window_minutes": 20
+    },
+    {
+      "id": "senate-control",
+      "series_ticker": "CONTROLS",
+      "title_contains": "Democrat",
+      "query": "Any new race calls, major poll releases, candidate withdrawals, scandals, or data-journalist projections in the window that change the odds of Democrats winning Senate control in the Nov 3 2026 midterms?",
+      "handles": ["DecisionDeskHQ", "AP_Politics", "Nate_Cohn", "ryanstruyk", "Redistrict", "JakeSherman", "PunchbowlNews", "cookpolitical", "ForecasterEnten", "gelliottmorris"],
+      "interval_seconds": 1800,
+      "window_minutes": 60
+    },
+    {
+      "id": "cabinet-departures",
+      "series_ticker": "KXCABLEAVE",
+      "query": "Has any cabinet member resigned, been fired, or announced a departure in the window? Only count on-record reports from Hill or White House reporters, or official statements.",
+      "handles": ["mkraju", "JakeSherman", "PunchbowlNews", "jdawsey1", "KFaulders", "PressSec", "WhiteHouse", "AP_Politics", "Reuters"],
+      "interval_seconds": 900,
+      "window_minutes": 30
+    },
+    {
+      "id": "starship",
+      "series_ticker": "KXSTARSHIP",
+      "query": "Has SpaceX or Elon Musk announced a Starship launch date, scrub, hold, FAA license, or flight outcome in the window?",
+      "handles": ["SpaceX", "elonmusk", "NASASpaceflight", "SciGuySpace"],
+      "web_domains": ["spacex.com", "faa.gov"],
+      "interval_seconds": 1800,
+      "window_minutes": 120
+    },
+    {
+      "id": "lmarena-top-model",
+      "series_ticker": "KXLLM1",
+      "query": "Has the LMArena text leaderboard #1 changed, or has a lab announced a model release that would plausibly take #1, in the window?",
+      "handles": ["lmarena_ai", "OpenAI", "AnthropicAI", "GoogleDeepMind", "xai"],
+      "web_domains": ["lmarena.ai"],
+      "interval_seconds": 3600,
+      "window_minutes": 180
+    },
+    {
+      "id": "rotten-tomatoes",
+      "disabled": true,
+      "series_ticker": "KXRTSCORE",
+      "query": "Are early critic reviews or an embargo lift out for this film? Estimate the Tomatometer from the reviews published so far and list the critics' posts.",
+      "handles": ["RottenTomatoes", "ERCboxoffice", "DiscussingFilm", "Variety", "THR"],
+      "web_domains": ["rottentomatoes.com", "metacritic.com"],
+      "interval_seconds": 1800,
+      "window_minutes": 240
+    }
+  ]
+}
